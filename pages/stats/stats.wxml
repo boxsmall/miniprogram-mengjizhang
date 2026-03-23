@@ -1,0 +1,24 @@
+﻿<view class="page {{theme === 'dark' ? 'theme-dark' : ''}} stats-page">
+  <view class="card month-switch">
+    <button size="mini" class="outline-btn" bindtap="prevMonth">上月</button>
+    <text class="month-label">{{monthLabel}}</text>
+    <button size="mini" class="outline-btn" bindtap="nextMonth">下月</button>
+  </view>
+  <view class="card summary-card">
+    <view class="summary-item"><text>本月支出</text><text class="expense">{{expenseText}}</text></view>
+    <view class="summary-item"><text>本月收入</text><text class="income">{{incomeText}}</text></view>
+    <view class="summary-item"><text>结余</text><text>{{remainText}}</text></view>
+  </view>
+  <block wx:if="{{hasStatsData}}">
+    <view class="card chart-card">
+      <chart-view mode="category" dark="{{theme === 'dark'}}" title="支出分类占比" totalText="{{expenseText}}" items="{{chartItems}}" bind:itemtap="openCategoryBills"></chart-view>
+    </view>
+    <view class="card trend-card">
+      <chart-view mode="trend" dark="{{theme === 'dark'}}" title="最近6个月支出趋势" items="{{trendItems}}" maxValue="{{maxTrendValue}}"></chart-view>
+    </view>
+  </block>
+  <view wx:else class="card empty-stats">
+    <view class="section-title">暂无数据</view>
+    <view class="muted">当前月份还没有账单记录</view>
+  </view>
+</view>

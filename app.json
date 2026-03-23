@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/bill/bill",
+    "pages/stats/stats",
+    "pages/user/user",
+    "pages/add/add",
+    "pages/bill-detail/bill-detail",
+    "pages/category/category",
+    "pages/budget/budget",
+    "pages/export/export"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FF9EAB",
+    "navigationBarTitleText": "\u8bb0\u8d26\u672c",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF8F5"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "tabBar": {
+    "color": "#CCCCCC",
+    "selectedColor": "#FF9EAB",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "\u9996\u9875",
+        "iconPath": "icons/tabbar/home.png",
+        "selectedIconPath": "icons/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/bill/bill",
+        "text": "\u8d26\u5355",
+        "iconPath": "icons/tabbar/bill.png",
+        "selectedIconPath": "icons/tabbar/bill-active.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "\u7edf\u8ba1",
+        "iconPath": "icons/tabbar/stats.png",
+        "selectedIconPath": "icons/tabbar/stats-active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "\u6211\u7684",
+        "iconPath": "icons/tabbar/user.png",
+        "selectedIconPath": "icons/tabbar/user-active.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "bill-item": "/components/bill-item/bill-item",
+    "filter-bar": "/components/filter-bar/filter-bar"
+  }
+}

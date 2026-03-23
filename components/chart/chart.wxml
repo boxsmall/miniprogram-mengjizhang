@@ -1,0 +1,28 @@
+﻿<view class="chart-component {{dark ? 'chart-dark' : ''}}">
+  <view class="section-title">{{title}}</view>
+
+  <block wx:if="{{mode === 'category'}}">
+    <canvas id="{{canvasId}}" canvas-id="{{canvasId}}" class="chart-canvas category-canvas"></canvas>
+    <block wx:if="{{items.length}}">
+      <view wx:for="{{items}}" wx:key="categoryId" class="chart-item" bindtap="onItemTap" data-item="{{item}}">
+        <view class="chart-text"><text>{{item.name}}</text><text>{{item.percent}}%</text></view>
+        <view class="track"><view class="bar {{item.colorClass}}" style="width: {{item.percent}}%;"></view></view>
+        <view class="muted amount-line">¥ {{item.amount.toFixed(2)}}</view>
+      </view>
+    </block>
+    <view wx:else class="muted">暂无数据</view>
+  </block>
+
+  <block wx:if="{{mode === 'trend'}}">
+    <canvas id="{{canvasId}}" canvas-id="{{canvasId}}" class="chart-canvas trend-canvas"></canvas>
+    <block wx:if="{{items.length}}">
+      <view class="trend-summary">
+        <view wx:for="{{items}}" wx:key="label" class="trend-chip">
+          <text>{{item.label}}</text>
+          <text class="expense">{{item.total.toFixed(2)}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="muted">暂无数据</view>
+  </block>
+</view>

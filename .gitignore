@@ -1,0 +1,7 @@
+﻿node_modules/
+icons/category/node_modules/
+icons/category/package-lock.json
+icons/category/.package-lock.json
+miniprogram_npm/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,50 @@
+﻿<view class="page {{theme === 'dark' ? 'theme-dark' : ''}} bill-page" bindtap="closeSwipe">
+  <view class="search-wrap card">
+    <input class="search-input" placeholder="搜索备注" value="{{keyword}}" bindinput="onKeywordInput" />
+  </view>
+  <filter-bar typeOptions="{{typeOptions}}" dateOptions="{{dateOptions}}" currentType="{{type}}" currentDatePreset="{{datePreset}}" bind:changetype="onChangeType" bind:changedate="onChangeDate" />
+  <view wx:if="{{datePreset === 'custom'}}" class="card custom-date-card">
+    <picker mode="date" value="{{customStartDate}}" bindchange="onStartDateChange">
+      <view class="date-picker">开始日期：{{customStartDate}}</view>
+    </picker>
+    <picker mode="date" value="{{customEndDate}}" bindchange="onEndDateChange">
+      <view class="date-picker">结束日期：{{customEndDate}}</view>
+    </picker>
+  </view>
+  <view class="card summary-bar">
+    <view class="summary-col">
+      <text class="muted">共 {{totalCount}} 条</text>
+      <text class="expense">支出 {{expenseText}}</text>
+    </view>
+    <text class="income">收入 {{incomeText}}</text>
+  </view>
+  <scroll-view class="category-row" scroll-x>
+    <view class="category-chip {{categoryId === '' ? 'active' : ''}}" bindtap="onSelectCategory" data-id="">全部分类</view>
+    <block wx:for="{{categories}}" wx:key="id">
+      <view class="category-chip {{categoryId === item.id ? 'active' : ''}}" bindtap="onSelectCategory" data-id="{{item.id}}">{{item.name}}</view>
+    </block>
+  </scroll-view>
+  <view wx:if="{{dateRangeInvalid}}" class="card empty">开始日期不能晚于结束日期</view>
+  <block wx:elif="{{bills.length}}">
+    <view wx:for="{{bills}}" wx:key="id" class="swipe-wrap" data-id="{{item.id}}" catchtap="noop" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+      <view class="swipe-actions {{swipeBillId === item.id ? 'show-actions' : ''}}">
+        <button size="mini" class="delete-mini" bindtap="deleteBill" data-id="{{item.id}}">删除</button>
+      </view>
+      <view class="bill-card card {{swipeBillId === item.id ? 'shift-left' : ''}}" bindtap="openDetail" data-id="{{item.id}}">
+        <image class="icon-image" src="{{item.categoryIconSnapshot}}" mode="aspectFit" />
+        <view class="bill-content">
+          <view class="bill-top-row">
+            <text class="bill-name">{{item.categoryNameSnapshot}}</text>
+            <text class="bill-amount {{item.type === 'expense' ? 'expense' : 'income'}}">{{item.amountText}}</text>
+          </view>
+          <view class="bill-bottom-row">
+            <text class="muted bill-note">{{item.note || '无备注'}}</text>
+            <text class="muted">{{item.date}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="card empty">暂无符合条件的账单</view>
+  <view class="float-btn" bindtap="goAdd">+</view>
+</view>

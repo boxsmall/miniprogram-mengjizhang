@@ -1,0 +1,157 @@
+﻿.category-page {
+  padding: 24rpx;
+}
+
+.type-switch,
+.form-card,
+.list-card {
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.type-switch {
+  display: flex;
+  gap: 20rpx;
+}
+
+.type-pill {
+  flex: 1;
+  text-align: center;
+  padding: 18rpx 0;
+  border-radius: 999rpx;
+  background: #f0f0f0;
+}
+
+.type-pill.active {
+  color: #ffffff;
+}
+
+.expense-active {
+  background: #ff6b6b;
+}
+
+.income-active {
+  background: #7ed6c6;
+}
+
+.form-title {
+  font-weight: 600;
+  margin-bottom: 20rpx;
+}
+
+.icon-row {
+  white-space: nowrap;
+  margin: 20rpx 0;
+}
+
+.icon-option {
+  width: 72rpx;
+  height: 72rpx;
+  padding: 8rpx;
+  margin-right: 14rpx;
+  border-radius: 18rpx;
+  background: #f5f5f5;
+}
+
+.selected-icon {
+  border: 2rpx solid #ff9eab;
+  background: #fff0f2;
+}
+
+.list-head,
+.cat-row,
+.cat-main,
+.action-group,
+.tag-row {
+  display: flex;
+  align-items: center;
+}
+
+.list-head,
+.cat-row {
+  justify-content: space-between;
+}
+
+.list-head {
+  gap: 16rpx;
+  margin-bottom: 10rpx;
+}
+
+.sort-hint {
+  color: #ff6b6b;
+  font-size: 24rpx;
+}
+
+.cat-row {
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+  gap: 16rpx;
+}
+
+.dragging-row {
+  opacity: 0.76;
+  transform: scale(0.99);
+}
+
+.cat-main,
+.action-group,
+.tag-row {
+  gap: 16rpx;
+}
+
+.cat-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cat-order {
+  width: 40rpx;
+  text-align: center;
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.cat-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.tag-row {
+  margin-top: 6rpx;
+}
+
+.tiny-tag {
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  color: #8b9099;
+  background: #f5f6f8;
+}
+
+.deleted-tag {
+  color: #ff6b6b;
+  background: #fff0f2;
+}
+
+.action-group {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.drag-handle {
+  padding: 10rpx 16rpx;
+  border-radius: 999rpx;
+  color: #ff9eab;
+  background: #fff2f4;
+  font-size: 24rpx;
+}
+
+.cancel-btn {
+  margin-top: 16rpx;
+}
+
+.delete-mini {
+  background: #ff6b6b;
+  color: #ffffff;
+  border-radius: 999rpx;
+}

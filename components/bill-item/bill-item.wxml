@@ -1,0 +1,27 @@
+﻿<block wx:if="{{compact}}">
+  <view class="bill-item card bill-item-compact" bindtap="onTap" bindlongpress="onLongPress">
+    <image class="icon-image icon-image-compact" src="{{item.categoryIconSnapshot}}" mode="aspectFit" />
+    <view class="compact-main">
+      <text class="name compact-name">{{item.categoryNameSnapshot}}</text>
+      <text class="muted compact-sub">{{showDate ? item.date : (item.note || '无备注')}}</text>
+    </view>
+    <view class="compact-side">
+      <text class="amount-text {{item.type === 'expense' ? 'expense' : 'income'}}">{{item.type === 'expense' ? '-' : '+'}}{{item.amount.toFixed(2)}}</text>
+    </view>
+  </view>
+</block>
+<block wx:else>
+  <view class="bill-item card" bindtap="onTap" bindlongpress="onLongPress">
+    <image class="icon-image" src="{{item.categoryIconSnapshot}}" mode="aspectFit" />
+    <view class="content">
+      <view class="top-row">
+        <text class="name">{{item.categoryNameSnapshot}}</text>
+        <text class="amount-text {{item.type === 'expense' ? 'expense' : 'income'}}">{{item.type === 'expense' ? '-' : '+'}}{{item.amount.toFixed(2)}}</text>
+      </view>
+      <view class="bottom-row">
+        <text class="muted note-text">{{item.note || '无备注'}}</text>
+        <text class="muted date-text">{{showDate ? item.date : ''}}</text>
+      </view>
+    </view>
+  </view>
+</block>

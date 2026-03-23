@@ -1,0 +1,41 @@
+﻿<view class="page {{theme === 'dark' ? 'theme-dark' : ''}} category-page">
+  <view class="card type-switch">
+    <view class="type-pill {{type === 'expense' ? 'active expense-active' : ''}}" data-type="expense" bindtap="changeType">支出</view>
+    <view class="type-pill {{type === 'income' ? 'active income-active' : ''}}" data-type="income" bindtap="changeType">收入</view>
+  </view>
+  <view class="card form-card">
+    <view class="form-title">{{editingId ? '编辑分类' : '新增分类'}}</view>
+    <input placeholder="分类名称，1-10字" value="{{name}}" bindinput="onNameInput" />
+    <scroll-view class="icon-row" scroll-x>
+      <block wx:for="{{iconOptions}}" wx:key="*this">
+        <image class="icon-option {{icon === item ? 'selected-icon' : ''}}" src="{{item}}" data-icon="{{item}}" bindtap="selectIcon" />
+      </block>
+    </scroll-view>
+    <button class="primary-btn" bindtap="submitCategory">{{editingId ? '保存修改' : '新增分类'}}</button>
+    <button wx:if="{{editingId}}" class="outline-btn cancel-btn" bindtap="resetForm">取消编辑</button>
+  </view>
+  <view class="card list-card" bindtouchmove="onListTouchMove" bindtouchend="onListTouchEnd" bindtouchcancel="onListTouchEnd">
+    <view class="list-head">
+      <text class="muted">长按右侧拖拽条调整排序</text>
+      <text wx:if="{{sortHint}}" class="sort-hint">{{sortHint}}</text>
+    </view>
+    <view wx:for="{{categories}}" wx:key="id" class="cat-row {{draggingId === item.id ? 'dragging-row' : ''}}">
+      <view class="cat-main">
+        <text class="cat-order">{{index + 1}}</text>
+        <image class="icon-image" src="{{item.icon}}" />
+        <view class="cat-meta">
+          <text class="{{item.isDeleted ? 'muted' : ''}}">{{item.name}}</text>
+          <view class="tag-row">
+            <text wx:if="{{item.isDefault}}" class="tiny-tag">默认</text>
+            <text wx:if="{{item.isDeleted}}" class="tiny-tag deleted-tag">已删除</text>
+          </view>
+        </view>
+      </view>
+      <view class="action-group">
+        <view wx:if="{{!item.isDeleted}}" class="drag-handle" catchlongpress="startDrag" data-id="{{item.id}}" data-index="{{index}}">拖拽排序</view>
+        <button wx:if="{{!item.isDefault && !item.isDeleted}}" size="mini" class="outline-btn" bindtap="startEdit" data-id="{{item.id}}">编辑</button>
+        <button wx:if="{{!item.isDefault && !item.isDeleted}}" size="mini" class="delete-mini" bindtap="deleteCategory" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+</view>

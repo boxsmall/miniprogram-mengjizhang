@@ -1,0 +1,12 @@
+﻿<view class="filter-wrap card">
+  <scroll-view class="row" scroll-x>
+    <block wx:for="{{typeOptions}}" wx:key="value">
+      <view class="chip {{currentType === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="changeType">{{item.label}}</view>
+    </block>
+  </scroll-view>
+  <scroll-view class="row" scroll-x>
+    <block wx:for="{{dateOptions}}" wx:key="value">
+      <view class="chip {{currentDatePreset === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="changeDate">{{item.label}}</view>
+    </block>
+  </scroll-view>
+</view>

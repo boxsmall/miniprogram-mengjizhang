@@ -1,0 +1,12 @@
+﻿<view wx:if="{{bill}}" class="page {{theme === 'dark' ? 'theme-dark' : ''}} detail-page">
+  <view class="card detail-card">
+    <image class="detail-icon" src="{{bill.categoryIconSnapshot}}" />
+    <view class="detail-name">{{bill.categoryNameSnapshot}}</view>
+    <view class="detail-amount {{bill.type === 'expense' ? 'expense' : 'income'}}">{{amountText}}</view>
+    <view class="detail-row"><text>类型</text><text>{{bill.type === 'expense' ? '支出' : '收入'}}</text></view>
+    <view class="detail-row"><text>日期</text><text>{{bill.date}}</text></view>
+    <view class="detail-row"><text>备注</text><text>{{bill.note || '无备注'}}</text></view>
+  </view>
+  <button class="outline-btn action-btn" bindtap="editBill">编辑</button>
+  <button class="action-btn delete-btn" bindtap="deleteBill">删除</button>
+</view>

@@ -1,0 +1,158 @@
+﻿.bill-page {
+  padding: 24rpx;
+  padding-bottom: 180rpx;
+}
+
+.search-wrap,
+.custom-date-card,
+.summary-bar {
+  padding: 22rpx 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.search-wrap {
+  border: 2rpx solid #f5e7ea;
+}
+
+.search-input {
+  width: 100%;
+  font-size: 26rpx;
+}
+
+.date-picker {
+  padding: 12rpx 0;
+}
+
+.summary-bar,
+.summary-col,
+.bill-top-row,
+.bill-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-col {
+  gap: 20rpx;
+  flex-wrap: wrap;
+}
+
+.category-row {
+  white-space: nowrap;
+  margin-bottom: 24rpx;
+}
+
+.category-chip {
+  display: inline-block;
+  padding: 12rpx 24rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #f7f7f8;
+  border: 2rpx solid transparent;
+}
+
+.category-chip.active {
+  background: #fff0f2;
+  color: #ff9eab;
+  border-color: #ffd5dc;
+}
+
+.swipe-wrap {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16rpx;
+}
+
+.swipe-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 156rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16rpx;
+  box-sizing: border-box;
+}
+
+.bill-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 22rpx 24rpx;
+  transition: transform 0.2s ease;
+}
+
+.bill-card.shift-left {
+  transform: translateX(-156rpx);
+}
+
+.bill-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.bill-name {
+  font-weight: 600;
+}
+
+.bill-amount {
+  flex-shrink: 0;
+  min-width: 140rpx;
+  text-align: right;
+  font-weight: 600;
+}
+
+.bill-bottom-row {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  gap: 20rpx;
+}
+
+.bill-note {
+  flex: 1;
+  min-width: 0;
+}
+
+.delete-mini {
+  min-width: 108rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 24rpx;
+  background: #ff6b6b;
+  color: #ffffff;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+}
+
+.empty {
+  padding: 48rpx;
+  text-align: center;
+}
+
+.float-btn {
+  position: fixed;
+  right: 32rpx;
+  bottom: 118rpx;
+  z-index: 999;
+  width: 100rpx;
+  height: 100rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #ffffff;
+  background: #ff9eab;
+  box-shadow: 0 14rpx 28rpx rgba(255, 158, 171, 0.35);
+}
+
+.float-btn::after {
+  border: none;
+}

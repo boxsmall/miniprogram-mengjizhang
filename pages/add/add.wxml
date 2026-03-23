@@ -1,0 +1,34 @@
+﻿<view class="page {{theme === 'dark' ? 'theme-dark' : ''}} add-page">
+  <view class="type-row card">
+    <view class="type-pill {{type === 'expense' ? 'active expense-active' : ''}}" data-type="expense" bindtap="changeType">支出</view>
+    <view class="type-pill {{type === 'income' ? 'active income-active' : ''}}" data-type="income" bindtap="changeType">收入</view>
+  </view>
+  <view class="card section">
+    <view class="label">金额</view>
+    <input class="amount-input" type="digit" placeholder="0.00" value="{{amount}}" bindinput="onAmountInput" />
+    <view wx:if="{{amountError}}" class="error-text">{{amountError}}</view>
+  </view>
+  <view class="card section">
+    <view class="label">分类</view>
+    <scroll-view scroll-x class="category-scroll">
+      <block wx:for="{{categories}}" wx:key="id">
+        <view class="category-item {{categoryId === item.id ? 'selected' : ''}}" data-id="{{item.id}}" bindtap="selectCategory">
+          <image class="category-icon" src="{{item.icon}}" mode="aspectFit" />
+          <text>{{item.name}}</text>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+  <view class="card section">
+    <view class="label">日期</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view>{{date}}</view>
+    </picker>
+  </view>
+  <view class="card section">
+    <view class="label">备注</view>
+    <textarea maxlength="50" placeholder="备注..." value="{{note}}" bindinput="onNoteInput" />
+    <view class="muted note-count">{{note.length}} / 50</view>
+  </view>
+  <button class="primary-btn save-btn {{amountError || !amount ? 'disabled-btn' : ''}}" bindtap="save">保存</button>
+</view>

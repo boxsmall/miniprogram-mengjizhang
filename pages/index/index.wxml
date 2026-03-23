@@ -1,0 +1,40 @@
+﻿<view class="page {{theme === 'dark' ? 'theme-dark' : ''}} index-page">
+  <view class="hero card">
+    <view class="month-switch-row">
+      <button size="mini" class="outline-btn switch-btn" bindtap="prevMonth">上月</button>
+      <view class="month">{{monthLabel}}</view>
+      <button size="mini" class="outline-btn switch-btn" bindtap="nextMonth">下月</button>
+    </view>
+    <view class="summary-row">
+      <view class="summary-block">
+        <view class="muted">本月支出</view>
+        <view class="expense amount">{{monthExpense}}</view>
+      </view>
+      <view class="summary-block">
+        <view class="muted">本月收入</view>
+        <view class="income amount">{{monthIncome}}</view>
+      </view>
+      <view class="summary-block">
+        <view class="muted">本月盈余</view>
+        <view class="remain amount">{{monthRemain}}</view>
+      </view>
+    </view>
+    <view class="action-row">
+      <button class="primary-btn action-btn" bindtap="goAdd">记账</button>
+      <button class="outline-btn action-btn" bindtap="goBill">明细</button>
+    </view>
+  </view>
+
+  <view class="section-title">最近记账</view>
+  <block wx:if="{{recentBills.length}}">
+    <view wx:for="{{recentBills}}" wx:key="id" class="card recent-item" bindtap="openDetail" data-id="{{item.id}}">
+      <image class="recent-icon" src="{{item.categoryIconSnapshot}}" mode="aspectFit" />
+      <view class="recent-main">
+        <text class="recent-name">{{item.categoryNameSnapshot}}</text>
+        <text class="muted recent-date">{{item.date}}</text>
+      </view>
+      <text class="recent-amount {{item.type === 'expense' ? 'expense' : 'income'}}">{{item.amountText}}</text>
+    </view>
+  </block>
+  <view wx:else class="card empty">当前月份暂无账单，先记一笔吧</view>
+</view>

@@ -1,0 +1,99 @@
+﻿.index-page {
+  padding: 24rpx;
+}
+
+.hero {
+  padding: 28rpx;
+  margin-bottom: 28rpx;
+}
+
+.month-switch-row,
+.summary-row,
+.action-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.month {
+  font-size: 40rpx;
+  font-weight: 600;
+  margin-bottom: 0;
+  text-align: center;
+  flex: 1;
+}
+
+.switch-btn {
+  min-width: 120rpx;
+}
+
+.summary-row {
+  margin-top: 24rpx;
+  align-items: stretch;
+}
+
+.summary-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.amount {
+  font-size: 36rpx;
+  font-weight: 700;
+  margin-top: 8rpx;
+}
+
+.remain {
+  color: #4a4a4a;
+}
+
+.action-row {
+  margin-top: 28rpx;
+}
+
+.action-btn {
+  flex: 1;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.recent-icon {
+  width: 56rpx;
+  height: 56rpx;
+  flex-shrink: 0;
+}
+
+.recent-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.recent-name {
+  font-weight: 600;
+}
+
+.recent-date {
+  font-size: 24rpx;
+}
+
+.recent-amount {
+  flex-shrink: 0;
+  min-width: 150rpx;
+  text-align: right;
+  font-weight: 600;
+}
+
+.empty {
+  padding: 40rpx;
+  text-align: center;
+}

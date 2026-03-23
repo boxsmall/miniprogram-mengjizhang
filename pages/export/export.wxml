@@ -1,0 +1,20 @@
+﻿<view class="page {{theme === 'dark' ? 'theme-dark' : ''}} export-page">
+  <view class="card export-card">
+    <view class="section-title">导出范围</view>
+    <view class="range-row">
+      <view class="range-chip {{range === 'all' ? 'active' : ''}}" data-value="all" bindtap="changeRange">全部</view>
+      <view class="range-chip {{range === 'month' ? 'active' : ''}}" data-value="month" bindtap="changeRange">本月</view>
+      <view class="range-chip {{range === 'custom' ? 'active' : ''}}" data-value="custom" bindtap="changeRange">自定义</view>
+    </view>
+    <view wx:if="{{range === 'custom'}}" class="date-group">
+      <picker mode="date" value="{{startDate}}" bindchange="onStartChange"><view>开始日期：{{startDate}}</view></picker>
+      <picker mode="date" value="{{endDate}}" bindchange="onEndChange"><view>结束日期：{{endDate}}</view></picker>
+    </view>
+    <button class="primary-btn" bindtap="exportData">导出 CSV</button>
+    <view wx:if="{{savedPath}}" class="saved-path muted">已保存到：{{savedPath}}</view>
+  </view>
+  <view wx:if="{{output}}" class="card output-card">
+    <view class="section-title">导出内容预览</view>
+    <text selectable="true">{{output}}</text>
+  </view>
+</view>

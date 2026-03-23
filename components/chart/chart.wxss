@@ -1,0 +1,86 @@
+﻿.chart-component {
+  width: 100%;
+}
+
+.chart-canvas {
+  width: 100%;
+  display: block;
+}
+
+.category-canvas {
+  height: 360rpx;
+}
+
+.trend-canvas {
+  height: 320rpx;
+}
+
+.chart-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.track {
+  height: 16rpx;
+  background: #f0f0f0;
+  border-radius: 999rpx;
+  overflow: hidden;
+  margin-top: 10rpx;
+}
+
+.chart-dark .track {
+  background: #424955;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+}
+
+.bar.color-1 {
+  background: linear-gradient(135deg, #ffb347, #ffc977);
+}
+
+.bar.color-2 {
+  background: linear-gradient(135deg, #c3aed6, #d7c4e5);
+}
+
+.bar.color-3 {
+  background: linear-gradient(135deg, #ffe066, #ffec9d);
+}
+
+.bar.color-4 {
+  background: linear-gradient(135deg, #87ceeb, #acdff3);
+}
+
+.chart-item {
+  margin-top: 18rpx;
+}
+
+.amount-line {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+}
+
+.trend-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+
+.trend-chip {
+  min-width: 160rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 20rpx;
+  background: #fff5f6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chart-dark .trend-chip {
+  background: #323743;
+}

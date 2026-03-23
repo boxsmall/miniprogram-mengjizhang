@@ -1,0 +1,56 @@
+<view class="page {{theme === 'dark' ? 'theme-dark' : ''}} user-page">
+  <view class="profile card">
+    <view class="profile-main">
+      <view class="avatar">{{profile.avatar}}</view>
+      <view class="profile-meta">
+        <view class="nickname-row">
+          <view class="nickname">{{profile.nickname}}</view>
+          <view class="profile-tag">本地档案</view>
+        </view>
+        <view class="muted profile-desc">当前设备本地保存账单、分类和预算数据</view>
+      </view>
+    </view>
+    <view class="profile-actions">
+      <view class="profile-btn" wx:if="{{!isEditing}}" bindtap="startEdit">编辑资料</view>
+    </view>
+    <view class="editor" wx:if="{{isEditing}}">
+      <view class="editor-label">昵称</view>
+      <input class="editor-input" placeholder="请输入昵称" maxlength="12" value="{{nicknameInput}}" bindinput="onNicknameInput" />
+      <view class="editor-label">头像</view>
+      <view class="avatar-options">
+        <block wx:for="{{avatarOptions}}" wx:key="*this">
+          <view class="avatar-option {{selectedAvatar === item ? 'selected' : ''}}" bindtap="selectAvatar" data-avatar="{{item}}">{{item}}</view>
+        </block>
+      </view>
+      <view class="editor-actions">
+        <view class="editor-btn ghost" bindtap="cancelEdit">取消</view>
+        <view class="editor-btn primary" bindtap="saveProfile">保存</view>
+      </view>
+    </view>
+  </view>
+  <view class="menu card">
+    <block wx:for="{{menus}}" wx:key="name">
+      <view class="menu-item" bindtap="openMenu" data-url="{{item.url}}">
+        <view>
+          <view>{{item.name}}</view>
+          <view class="muted menu-desc">{{item.desc}}</view>
+        </view>
+        <text class="muted">></text>
+      </view>
+    </block>
+    <view class="menu-item switch-row">
+      <view>
+        <view>夜间模式</view>
+        <view class="muted menu-desc">切换全局深色界面</view>
+      </view>
+      <switch color="#FF9EAB" checked="{{darkMode}}" bindchange="onThemeChange" />
+    </view>
+    <view class="menu-item about-row">
+      <view>
+        <view>关于</view>
+        <view class="muted menu-desc">记账本 v1.0</view>
+      </view>
+      <text class="muted">本地版</text>
+    </view>
+  </view>
+</view>

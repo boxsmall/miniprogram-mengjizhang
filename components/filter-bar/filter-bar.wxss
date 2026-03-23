@@ -1,0 +1,26 @@
+﻿.filter-wrap {
+  padding: 20rpx 20rpx 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.row {
+  white-space: nowrap;
+  margin-bottom: 14rpx;
+}
+
+.chip {
+  display: inline-block;
+  padding: 12rpx 24rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #f7f7f8;
+  color: #666666;
+  border: 2rpx solid transparent;
+  transition: all 0.2s ease;
+}
+
+.chip.active {
+  background: #fff0f2;
+  color: #ff9eab;
+  border-color: #ffd5dc;
+}

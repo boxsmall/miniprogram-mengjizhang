@@ -1,0 +1,18 @@
+﻿<view class="page {{theme === 'dark' ? 'theme-dark' : ''}} budget-page">
+  <view class="card budget-card">
+    <view class="section-title">{{monthLabel}}</view>
+    <view class="budget-row"><text>本月预算</text><text class="{{hasBudget ? '' : 'muted'}}">{{budgetText}}</text></view>
+    <view class="budget-row"><text>已支出</text><text class="expense">{{expenseText}}</text></view>
+    <view class="budget-row"><text>剩余预算</text><text class="{{hasBudget ? '' : 'muted'}}">{{remainText}}</text></view>
+    <view class="track"><view class="bar" style="width: {{progress}}%;"></view></view>
+    <view class="muted progress-text">预算进度：{{hasBudget ? progressText : '未设置'}}</view>
+    <view wx:if="{{!hasBudget}}" class="muted hint-text">未设置预算时仅统计当月已支出</view>
+    <view wx:if="{{exceeded}}" class="expense warn">已超预算</view>
+  </view>
+  <view class="card form-card">
+    <input type="digit" placeholder="输入本月预算" value="{{inputValue}}" bindinput="onInput" />
+    <view wx:if="{{inputError}}" class="error-text">{{inputError}}</view>
+    <button class="primary-btn {{inputError || !inputValue ? 'disabled-btn' : ''}}" bindtap="saveBudget">{{hasBudget ? '编辑预算' : '设置预算'}}</button>
+    <button class="outline-btn" bindtap="clearBudget">清空预算</button>
+  </view>
+</view>
